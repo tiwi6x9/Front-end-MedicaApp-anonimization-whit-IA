@@ -13,12 +13,12 @@ import {
   Paper,
   FormControlLabel,
   Checkbox,
-  CircularProgress, // Import CircularProgress
+  CircularProgress,
   Box,
 } from '@mui/material';
 import { styled } from '@mui/system';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
-import CryptoJS from 'crypto-js'; // Import the crypto-js library
+import CryptoJS from 'crypto-js';
 
 const Input = styled('input')({
   display: 'none',
@@ -53,7 +53,7 @@ const LoadingOverlay = styled(Box)({
 });
 
 const anonymize = (value) => {
-  return CryptoJS.MD5(value).toString(); // Use crypto-js to anonymize the value
+  return CryptoJS.MD5(value).toString();
 };
 
 const ExcelUpload = () => {
@@ -62,20 +62,20 @@ const ExcelUpload = () => {
   const [originalData, setOriginalData] = useState([]);
   const [headers, setHeaders] = useState([]);
   const [selectedColumns, setSelectedColumns] = useState({});
-  const [isLoading, setIsLoading] = useState(false); // Add loading state
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleFileChange = (e) => {
     setFile(e.target.files[0]);
   };
 
-  const handleUpload = async () => {
+  const handleUpload = async (url) => {
     const formData = new FormData();
     formData.append('file', file);
 
-    setIsLoading(true); // Set loading state to true
+    setIsLoading(true);
 
     try {
-      const response = await axios.post('http://localhost:9091/api/excel/upload', formData, {
+      const response = await axios.post(url, formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
@@ -83,7 +83,7 @@ const ExcelUpload = () => {
 
       const responseData = response.data;
       setData(responseData);
-      setOriginalData(JSON.parse(JSON.stringify(responseData))); // Clonar los datos originales
+      setOriginalData(JSON.parse(JSON.stringify(responseData)));
 
       if (responseData.length > 0) {
         const headers = responseData[0];
@@ -97,7 +97,7 @@ const ExcelUpload = () => {
     } catch (error) {
       console.error('Error uploading the file', error);
     } finally {
-      setIsLoading(false); // Set loading state to false
+      setIsLoading(false);
     }
   };
 
@@ -133,9 +133,8 @@ const ExcelUpload = () => {
 
     setSelectedColumns(newSelectedColumns);
 
-    // Anonimizar o restaurar datos según la selección
     const newData = originalData.map((row, rowIndex) => {
-      if (rowIndex === 0) return row; // Saltar la fila de encabezado
+      if (rowIndex === 0) return row;
       return row.map((cell, cellIndex) => {
         if (newSelectedColumns[headers[cellIndex]]) {
           return anonymize(cell);
@@ -161,11 +160,20 @@ const ExcelUpload = () => {
       <Button
         variant="contained"
         color="primary"
-        onClick={handleUpload}
-        disabled={!file}  
+        onClick={() => handleUpload('http://localhost:9091/api/excel/upload')}
+        disabled={!file}
         style={{ marginLeft: '10px' }}
       >
-        Upload
+        Upload (No IA)
+      </Button>
+      <Button
+        variant="contained"
+        color="primary"
+        onClick={() => handleUpload('http://localhost:9091/api/excel/upload-with-ia')}
+        disabled={!file}
+        style={{ marginLeft: '10px' }}
+      >
+        Upload with IA
       </Button>
       <Button
         variant="contained"
@@ -181,7 +189,7 @@ const ExcelUpload = () => {
         <LoadingOverlay>
           <CircularProgress />
           <Typography variant="h6" style={{ marginLeft: '10px' }}>
-            Procesando texto con IA, por favor espere...
+            Processing text with AI, please wait...
           </Typography>
         </LoadingOverlay>
       )}
@@ -189,7 +197,7 @@ const ExcelUpload = () => {
       {data.length === 0 && !isLoading && (
         <Watermark>
           <CloudUploadIcon style={{ fontSize: '4rem', marginBottom: '1rem' }} />
-          No se ha cargado ningún archivo
+          No file uploaded
         </Watermark>
       )}
 
