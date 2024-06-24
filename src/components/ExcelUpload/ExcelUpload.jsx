@@ -189,7 +189,7 @@ const ExcelUpload = () => {
         <LoadingOverlay>
           <CircularProgress />
           <Typography variant="h6" style={{ marginLeft: '10px' }}>
-            Processing text with AI, please wait...
+            Processing, please wait...
           </Typography>
         </LoadingOverlay>
       )}

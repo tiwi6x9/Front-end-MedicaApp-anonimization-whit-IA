@@ -15,7 +15,7 @@ const App = () => {
                 <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, bgcolor: '#6b7680' }}>
                     <Toolbar>
                         <Typography variant="h6" noWrap component="div">
-                            App Medical
+                            Medical App
                         </Typography>
                     </Toolbar>
                 </AppBar>
