@@ -15,6 +15,7 @@ import {
   Checkbox,
   CircularProgress,
   Box,
+  Tooltip,
 } from '@mui/material';
 import { styled } from '@mui/system';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
@@ -63,6 +64,8 @@ const ExcelUpload = () => {
   const [headers, setHeaders] = useState([]);
   const [selectedColumns, setSelectedColumns] = useState({});
   const [isLoading, setIsLoading] = useState(false);
+  const [showIAInfo, setShowIAInfo] = useState(false);
+  const [uploadWithIAEnabled, setUploadWithIAEnabled] = useState(false);
 
   const handleFileChange = (e) => {
     setFile(e.target.files[0]);
@@ -94,6 +97,9 @@ const ExcelUpload = () => {
         });
         setSelectedColumns(initialSelectedColumns);
       }
+
+      setShowIAInfo(true);
+      setUploadWithIAEnabled(true);
     } catch (error) {
       console.error('Error uploading the file', error);
     } finally {
@@ -146,44 +152,110 @@ const ExcelUpload = () => {
     setData(newData);
   };
 
+  const handleIAUploadIA = async () => {
+    try {
+      setShowIAInfo(false);
+      setIsLoading(true);
+
+      const anonymizedData = data.map((row, rowIndex) => {
+        if (rowIndex === 0) return row;
+        return row.map((cell, cellIndex) => {
+          if (selectedColumns[headers[cellIndex]]) {
+            return anonymize(cell);
+          }
+          return originalData[rowIndex][cellIndex];
+        });
+      });
+
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('data', JSON.stringify(anonymizedData));
+
+      const response = await axios.post('http://localhost:9091/api/excel/upload-with-ia', formData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
+
+      const responseData = response.data;
+      setData(responseData);
+      setOriginalData(JSON.parse(JSON.stringify(responseData)));
+
+      if (responseData.length > 0) {
+        const headers = responseData[0];
+        setHeaders(headers);
+        const initialSelectedColumns = {};
+        headers.forEach((header) => {
+          initialSelectedColumns[header] = false;
+        });
+        setSelectedColumns(initialSelectedColumns);
+      }
+    } catch (error) {
+      console.error('Error uploading with IA', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+
   return (
     <Container maxWidth="flex" style={{ marginTop: '50px', position: 'relative', height: 'calc(100vh - 50px)' }}>
       <Typography variant="h4" component="h1" gutterBottom>
         Upload File
       </Typography>
-      <label htmlFor="upload-file">
-        <Input id="upload-file" type="file" accept=".xlsx, .xls, .csv" onChange={handleFileChange} />
-        <Button variant="contained" component="span">
-          Choose File
-        </Button>
-      </label>
-      <Button
-        variant="contained"
-        color="primary"
-        onClick={() => handleUpload('http://localhost:9091/api/excel/upload')}
-        disabled={!file}
-        style={{ marginLeft: '10px' }}
-      >
-        Upload (No IA)
-      </Button>
-      <Button
-        variant="contained"
-        color="primary"
-        onClick={() => handleUpload('http://localhost:9091/api/excel/upload-with-ia')}
-        disabled={!file}
-        style={{ marginLeft: '10px' }}
-      >
-        Upload with IA
-      </Button>
-      <Button
-        variant="contained"
-        color="secondary"
-        onClick={handleDownload}
-        disabled={data.length === 0}
-        style={{ marginLeft: '10px' }}
-      >
-        Download Anonymized Excel
-      </Button>
+
+      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '20px' }}>
+        <div style={{ display: 'flex', alignItems: 'center' }}>
+          <label htmlFor="upload-file">
+            <Input id="upload-file" type="file" accept=".xlsx, .xls, .csv" onChange={handleFileChange} />
+            <Button variant="contained" component="span" style={{ marginRight: '10px' }}>
+              Choose File
+            </Button>
+          </label>
+
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={() => handleUpload('http://localhost:9091/api/excel/upload')}
+            disabled={!file || isLoading}
+            style={{ marginRight: '10px' }}
+          >
+            Upload
+          </Button>
+
+          <Button
+            variant="contained"
+            color="secondary"
+            onClick={handleDownload}
+            disabled={data.length === 0 || isLoading}
+            style={{ marginRight: '10px' }}
+          >
+            Download Anonymized Excel
+          </Button>
+        </div>
+
+        <Tooltip
+          title={
+            <Typography sx={{ fontSize: '0.80rem', maxWidth: '400px' }}>
+              Click para anonimizar párrafos con IA
+            </Typography>
+          }
+          open={showIAInfo}
+          onClose={() => setShowIAInfo(false)}
+          arrow
+        >
+          <Button
+            variant="contained"
+            color="error"
+            onClick={handleIAUploadIA}
+            disabled={!uploadWithIAEnabled || isLoading}
+            style={{ marginLeft: '90px' }}
+
+          >
+            Upload with IA
+          </Button>
+        </Tooltip>
+      </div>
 
       {isLoading && (
         <LoadingOverlay>
