@@ -1,17 +1,22 @@
-// src/auth/RoleGuard.js
 import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import AuthService from '../components/services/AuthService';
 import Swal from 'sweetalert2';
+import CircularProgress from '@mui/material/CircularProgress';
 
-const RoleGuard = ({ children }) => {
+const RoleGuard = ({ children, requiredRole }) => {
   const navigate = useNavigate();
-  const [hasAccess, setHasAccess] = useState(null); // Estado para gestionar el acceso
+  const [hasAccess, setHasAccess] = useState(null);
 
   useEffect(() => {
     const checkAccess = () => {
       try {
-        const hasRole = AuthService.hasAdminRole();
+        const token = AuthService.getToken();
+        if (!token || AuthService.isTokenExpired()) {
+          throw new Error('Token is missing or expired');
+        }
+
+        const hasRole = AuthService.hasRole(requiredRole);
         if (hasRole) {
           setHasAccess(true);
         } else {
@@ -27,10 +32,10 @@ const RoleGuard = ({ children }) => {
     };
 
     checkAccess();
-  }, [navigate]);
+  }, [navigate, requiredRole]);
 
   if (hasAccess === null) {
-    return null; // Retorna null mientras se determina el acceso
+    return <CircularProgress />; // Indicador de carga mientras se verifica el acceso
   }
 
   return hasAccess ? children : null;

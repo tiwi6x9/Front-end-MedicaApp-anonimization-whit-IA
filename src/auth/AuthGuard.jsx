@@ -1,22 +1,15 @@
-// // src/guards/AuthGuard.js
-// import { Navigate, useLocation } from 'react-router-dom';
-// import { useAuth } from '../hooks/useAuth'; 
+// src/guards/AuthGuard.js
+import { Navigate, useLocation } from 'react-router-dom';
+import AuthService from '../services/AuthService'; // Importa tu AuthService
 
-// const AuthGuard = ({ children }) => {
-//   const { isAuthenticated, isTokenExpired, logout } = useAuth();
-//   const location = useLocation();
+const AuthGuard = ({ children }) => {
+    const location = useLocation();
 
-//   if (!isAuthenticated()) {
-//     return <Navigate to="/login" state={{ from: location }} />;
-//   }
+    if (!AuthService.isAuthenticated()) {
+        return <Navigate to="/login" state={{ from: location }} />;
+    }
 
-//   if (isTokenExpired()) {
-//     logout();
-//     alert('Not authorized');
-//     return <Navigate to="/login" state={{ from: location }} />;
-//   }
+    return children;
+};
 
-//   return children;
-// };
-
-// export default AuthGuard;
+export default AuthGuard;

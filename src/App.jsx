@@ -11,12 +11,12 @@ import Home from './components/Home/home';
 import Login from './components/Login/login';
 import './components/Login/interceptors/TokenInterceptor';
 import './components/Login/interceptors/TokenInterceptor';
-
+import Persona from './components/Persona/Persona';
 import ProtectedRoute from './ProtectedRoute';
 import RoleGuard from './auth/Roleguard';
 import { AuthProvider } from './authContext';
 import './App.css';
-import Profile from './components/Profile/Profile';
+
 // import { Upload } from '@mui/icons-material';
 
 const App = () => {
@@ -33,9 +33,10 @@ const App = () => {
                             <Route path="/login" element={<Login />} />
                             <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
                             <Route path="/upload" element={<ProtectedRoute><ExcelUpload /></ProtectedRoute>} />
-                            <Route path="/profile" element={
+
+                            <Route path="/Persona/:id" element={
                                 <RoleGuard requiredRole="ROLE_ADMIN">
-                                    <Profile />
+                                    <Persona />
                                 </RoleGuard>
                             } />
 

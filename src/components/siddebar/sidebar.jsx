@@ -26,7 +26,7 @@ const Sidebar = () => {
                     </ListItemIcon>
                     <ListItemText primary="Home" />
                 </ListItem>
-                <ListItem button component={Link} to="/profile">
+                <ListItem button component={Link} to="/persona/:id">
                     <ListItemIcon>
                         <AccountCircleIcon />
                     </ListItemIcon>

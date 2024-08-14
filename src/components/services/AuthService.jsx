@@ -19,18 +19,6 @@ class AuthService {
     };
   };
 
-
-  // Método para obtener una persona por ID
-  getUser(id) {
-    if (!id) {
-      throw new Error('ID is required');
-    }
-    console.log('Requesting user with ID:', id); // Debugging statement
-    return axios.get(`${API_URL}/persona/${id}`, {
-      headers: this.getAuthHeaders(),
-    });
-  }
-
   // Iniciar sesión
   login = async (email, password) => {
     const credentials = btoa(`${CLIENT_ID}:${CLIENT_SECRET}`);
@@ -107,13 +95,12 @@ class AuthService {
     alert('Sesión Cerrada, vuelve pronto... :)');
   };
 
-  //veridicar role
-  hasAdminRole = () => {
+  // Verificar rol específico
+  hasRole = (role) => {
     const token = this.getToken();
     if (token) {
       const payload = this.obtenerDatosToken(token);
-      console.log('Authorities:', payload.authorities); // Para depuración
-      return payload.authorities && payload.authorities.includes('ROLE_ADMIN');
+      return payload.authorities && payload.authorities.includes(role);
     }
     return false;
   };
