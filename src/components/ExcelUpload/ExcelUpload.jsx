@@ -237,12 +237,14 @@ const ExcelUpload = () => {
         <Tooltip
           title={
             <Typography sx={{ fontSize: '0.80rem', maxWidth: '400px' }}>
-              Click para anonimizar párrafos con IA
+               Anonimizar párrafos con IA
             </Typography>
+            
           }
           open={showIAInfo}
           onClose={() => setShowIAInfo(false)}
           arrow
+          placement='bottom-start'
         >
           <Button
             variant="contained"
@@ -254,6 +256,17 @@ const ExcelUpload = () => {
           >
             Upload with IA
           </Button>
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={() => handleUpload('http://localhost:9091/api/excel/upload')}
+            disabled={!uploadWithIAEnabled || isLoading}
+            style={{ marginLeft: '90px' }}
+
+          >
+            View original Data
+          </Button>
+          
         </Tooltip>
       </div>
 

@@ -1,37 +1,50 @@
 // src/App.js
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { CssBaseline, Box, Toolbar, AppBar, Typography } from '@mui/material';
+import CssBaseline from '@mui/material/CssBaseline';
+import Box from '@mui/material/Box';
+import Toolbar from '@mui/material/Toolbar';
+import AppBar from '@mui/material/AppBar';
+// import Typography from '@mui/material/Typography';
 import ExcelUpload from './components/ExcelUpload/ExcelUpload';
 import Home from './components/Home/home';
+import Login from './components/Login/login';
+import './components/Login/interceptors/TokenInterceptor';
+import './components/Login/interceptors/TokenInterceptor';
+
+import ProtectedRoute from './ProtectedRoute';
+import RoleGuard from './auth/Roleguard';
+import { AuthProvider } from './authContext';
 import './App.css';
-import Dashboard from './components/Dashboard/Dashboard';
+import Profile from './components/Profile/Profile';
+// import { Upload } from '@mui/icons-material';
 
 const App = () => {
     return (
-        <Router>
-            <Box sx={{ display: 'flex' }}>
-                <CssBaseline />
-                <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, bgcolor: '#6b7680' }}>
-                    <Toolbar>
-                        <Typography variant="h6" noWrap component="div">
-                            Medical App
-                        </Typography>
-                    </Toolbar>
-                </AppBar>
-                <Dashboard />
-                <Box    
-                    component="main"
-                    sx={{ flexGrow: 1, bgcolor: 'background.grey', p: 3 }}
-                >
-                    <Toolbar />
-                    <Routes>
-                        <Route path="/" element={<Home />} />
-                        <Route path="/upload" element={<ExcelUpload />} />                      
-                    </Routes>
+        <AuthProvider>
+            <Router>
+                <Box sx={{ display: 'flex' }}>
+                    <CssBaseline />
+                    <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, bgcolor: '#6b7680' }}>
+                    </AppBar>
+                    <Box component="main" sx={{ flexGrow: 1, bgcolor: 'background.grey', p: 3 }}>
+                        <Toolbar />
+                        <Routes>
+                            <Route path="/login" element={<Login />} />
+                            <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+                            <Route path="/upload" element={<ProtectedRoute><ExcelUpload /></ProtectedRoute>} />
+                            <Route path="/profile" element={
+                                <RoleGuard requiredRole="ROLE_ADMIN">
+                                    <Profile />
+                                </RoleGuard>
+                            } />
+
+                            <Route path="/" element={<Login />} />
+                        </Routes>
+                    </Box>
                 </Box>
-            </Box>
-        </Router>
+            </Router>
+        </AuthProvider>
     );
 };
 
