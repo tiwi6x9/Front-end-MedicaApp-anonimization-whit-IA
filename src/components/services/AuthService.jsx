@@ -4,13 +4,15 @@ import axios from 'axios';
 const AUTH_URL = 'http://localhost:9091/oauth/token';
 const CLIENT_ID = 'angularapp';
 const CLIENT_SECRET = '12345';
-const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:9091/api';
+// const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:9091/api';
 
 class AuthService {
   constructor() {
     this.token = null;
     this.user = null;
   }
+
+
 
   getAuthHeaders = () => {
     return {
@@ -37,7 +39,15 @@ class AuthService {
       const { access_token } = response.data;
 
       this.token = access_token;
+
       sessionStorage.setItem('token', access_token);
+
+      const userData = {
+        accessToken: access_token,
+        username: email, // o cualquier otra información de usuario que tengas
+      };
+
+      sessionStorage.setItem('user', JSON.stringify(userData));
 
       return access_token;
     } catch (error) {
@@ -86,6 +96,11 @@ class AuthService {
     return false;
   };
 
+  getCurrentUser = () => {
+    const user = sessionStorage.getItem('user');
+    return user ? JSON.parse(user) : null;
+  };
+
   // Cerrar sesión
   logout = () => {
     this.token = null;
@@ -94,6 +109,8 @@ class AuthService {
     localStorage.clear();
     alert('Sesión Cerrada, vuelve pronto... :)');
   };
+
+
 
   // Verificar rol específico
   hasRole = (role) => {

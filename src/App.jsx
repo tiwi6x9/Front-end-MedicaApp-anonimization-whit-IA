@@ -5,17 +5,17 @@ import CssBaseline from '@mui/material/CssBaseline';
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
 import AppBar from '@mui/material/AppBar';
-// import Typography from '@mui/material/Typography';
+import Typography from '@mui/material/Typography';
 import ExcelUpload from './components/ExcelUpload/ExcelUpload';
 import Home from './components/Home/home';
 import Login from './components/Login/login';
 import './components/Login/interceptors/TokenInterceptor';
 import './components/Login/interceptors/TokenInterceptor';
-import Persona from './components/Persona/Persona';
 import ProtectedRoute from './ProtectedRoute';
 import RoleGuard from './auth/Roleguard';
 import { AuthProvider } from './authContext';
 import './App.css';
+import Profile from './components/Profile/Profile';
 
 // import { Upload } from '@mui/icons-material';
 
@@ -23,9 +23,14 @@ const App = () => {
     return (
         <AuthProvider>
             <Router>
-                <Box sx={{ display: 'flex' }}>
+            <Box sx={{ display: 'flex' }}>
                     <CssBaseline />
                     <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, bgcolor: '#6b7680' }}>
+                        <Toolbar>
+                            <Typography variant="h6" noWrap component="div">
+                                Medical App
+                            </Typography>
+                        </Toolbar>
                     </AppBar>
                     <Box component="main" sx={{ flexGrow: 1, bgcolor: 'background.grey', p: 3 }}>
                         <Toolbar />
@@ -34,9 +39,9 @@ const App = () => {
                             <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
                             <Route path="/upload" element={<ProtectedRoute><ExcelUpload /></ProtectedRoute>} />
 
-                            <Route path="/Persona/:id" element={
+                            <Route path="/profile/:email" element={
                                 <RoleGuard requiredRole="ROLE_ADMIN">
-                                    <Persona />
+                                    <Profile />
                                 </RoleGuard>
                             } />
 

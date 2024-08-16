@@ -87,3 +87,7 @@
 .text-center {
     text-align: center !important;
 }
+
+.my-toast-popup {
+    margin-top: 50px; /* Ajusta el valor según sea necesario */
+  }

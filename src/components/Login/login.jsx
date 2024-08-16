@@ -20,9 +20,16 @@ const LoginComponent = () => {
         icon: 'success',
         title: 'Welcome',
         toast: true,
-        position: 'top-end',
+        position: 'top-right',
         timer: 2000,
         timerProgressBar: true,
+        customClass: {
+          popup: 'my-toast-popup',
+        },
+        didOpen: (toast) => {
+          toast.addEventListener('mouseenter', Swal.stopTimer);
+          toast.addEventListener('mouseleave', Swal.resumeTimer);
+        },
       });
       navigate('/home');
     } catch (error) {

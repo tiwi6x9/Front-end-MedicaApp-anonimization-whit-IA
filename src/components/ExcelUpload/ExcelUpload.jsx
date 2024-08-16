@@ -20,6 +20,7 @@ import {
 import { styled } from '@mui/system';
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import CryptoJS from 'crypto-js';
+import Sidebar from '../siddebar/sidebar';
 
 const Input = styled('input')({
   display: 'none',
@@ -199,7 +200,8 @@ const ExcelUpload = () => {
 
 
   return (
-    <Container maxWidth="flex" style={{ marginTop: '50px', position: 'relative', height: 'calc(100vh - 50px)' }}>
+    <Container maxWidth={false} style={{ maxWidth: '1700px', marginTop: '50px', position: 'relative', height: 'calc(100vh - 50px)' }}>
+       <Sidebar />
       <Typography variant="h4" component="h1" gutterBottom>
         Upload File
       </Typography>

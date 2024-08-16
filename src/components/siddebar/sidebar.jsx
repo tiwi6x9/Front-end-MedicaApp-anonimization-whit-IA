@@ -6,8 +6,13 @@ import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import SettingsIcon from '@mui/icons-material/Settings';
 import HomeIcon from '@mui/icons-material/Home';
 import UploadIcon from '@mui/icons-material/CloudUpload';
+import AuthService from '../services/AuthService';
 
 const Sidebar = () => {
+    // Obtener el email del usuario actual desde el sessionStorage
+    const currentUser = AuthService.getCurrentUser();
+    const userEmail = currentUser ? currentUser.username : '';
+
     return (
         <Drawer
             variant="permanent"
@@ -26,24 +31,35 @@ const Sidebar = () => {
                     </ListItemIcon>
                     <ListItemText primary="Home" />
                 </ListItem>
-                <ListItem button component={Link} to="/persona/:id">
-                    <ListItemIcon>
-                        <AccountCircleIcon />
-                    </ListItemIcon>
-                    <ListItemText primary="Perfil" />
-                </ListItem>
-                <ListItem button component={Link} to="/settings">
-                    <ListItemIcon>
-                        <SettingsIcon />
-                    </ListItemIcon>
-                    <ListItemText primary="Configuración" />
-                </ListItem>
+
                 <ListItem button component={Link} to="/upload">
                     <ListItemIcon>
                         <UploadIcon />
                     </ListItemIcon>
                     <ListItemText primary="Subir Datos" />
                 </ListItem>
+
+
+                {}
+                <ListItem button component={Link} to={`/profile/${userEmail}`}>
+                    <ListItemIcon>
+                        <AccountCircleIcon />
+                    </ListItemIcon>
+                    <ListItemText primary="Perfil" />
+                </ListItem>
+
+
+
+
+
+
+                <ListItem button component={Link} to="/settings">
+                    <ListItemIcon>
+                        <SettingsIcon />
+                    </ListItemIcon>
+                    <ListItemText primary="Configuración" />
+                </ListItem>
+
             </List>
         </Drawer>
     );
