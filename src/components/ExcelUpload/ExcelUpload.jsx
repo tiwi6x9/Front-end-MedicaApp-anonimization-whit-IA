@@ -200,16 +200,39 @@ const ExcelUpload = () => {
 
 
   return (
-    <Container maxWidth={false} style={{ maxWidth: '1700px', marginTop: '50px', position: 'relative', height: 'calc(100vh - 50px)' }}>
-       <Sidebar />
+    <Container
+      maxWidth="xl" // Usar el ancho máximo disponible
+      style={{
+        marginTop: '50px',
+        marginRight: '280px',
+        position: 'relative',
+        height: 'calc(100vh - 50px)',
+        padding: '0 20px' // Añadir algo de relleno a los lados
+      }}
+    >
+      <Sidebar />
       <Typography variant="h4" component="h1" gutterBottom>
         Upload File
       </Typography>
 
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '20px' }}>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          marginTop: '20px',
+          flexWrap: 'wrap' // Permitir que los elementos se ajusten en varias líneas si es necesario
+        }}
+      >
         <div style={{ display: 'flex', alignItems: 'center' }}>
           <label htmlFor="upload-file">
-            <Input id="upload-file" type="file" accept=".xlsx, .xls, .csv" onChange={handleFileChange} />
+            <Input
+              id="upload-file"
+              type="file"
+              accept=".xlsx, .xls, .csv"
+              onChange={handleFileChange}
+              style={{ display: 'none' }} // Ocultar el input de archivo
+            />
             <Button variant="contained" component="span" style={{ marginRight: '10px' }}>
               Choose File
             </Button>
@@ -239,36 +262,34 @@ const ExcelUpload = () => {
         <Tooltip
           title={
             <Typography sx={{ fontSize: '0.80rem', maxWidth: '400px' }}>
-               Anonimizar párrafos con IA
+              Anonimizar párrafos con IA
             </Typography>
-            
           }
           open={showIAInfo}
           onClose={() => setShowIAInfo(false)}
           arrow
-          placement='bottom-start'
+          placement="bottom-start"
         >
-          <Button
-            variant="contained"
-            color="error"
-            onClick={handleIAUploadIA}
-            disabled={!uploadWithIAEnabled || isLoading}
-            style={{ marginLeft: '90px' }}
-
-          >
-            Upload with IA
-          </Button>
-          <Button
-            variant="contained"
-            color="primary"
-            onClick={() => handleUpload('http://localhost:9091/api/excel/upload')}
-            disabled={!uploadWithIAEnabled || isLoading}
-            style={{ marginLeft: '90px' }}
-
-          >
-            View original Data
-          </Button>
-          
+          <Box>
+            <Button
+              variant="contained"
+              color="error"
+              onClick={handleIAUploadIA}
+              disabled={!uploadWithIAEnabled || isLoading}
+              style={{ marginLeft: '10px' }} // Ajustar margen para alinear correctamente
+            >
+              Upload with IA
+            </Button>
+            <Button
+              variant="contained"
+              color="primary"
+              onClick={() => handleUpload('http://localhost:9091/api/excel/upload')}
+              disabled={!uploadWithIAEnabled || isLoading}
+              style={{ marginLeft: '10px' }} // Ajustar margen para alinear correctamente
+            >
+              View original Data
+            </Button>
+          </Box>
         </Tooltip>
       </div>
 

@@ -10,12 +10,14 @@ import ExcelUpload from './components/ExcelUpload/ExcelUpload';
 import Home from './components/Home/home';
 import Login from './components/Login/login';
 import './components/Login/interceptors/TokenInterceptor';
-import './components/Login/interceptors/TokenInterceptor';
 import ProtectedRoute from './ProtectedRoute';
 import RoleGuard from './auth/Roleguard';
 import { AuthProvider } from './authContext';
 import './App.css';
 import Profile from './components/Profile/Profile';
+import Configuration from './components/Configuration/Configuration';
+import Users from './components/Users/Users';
+import Register from './components/Register/Register';
 
 // import { Upload } from '@mui/icons-material';
 
@@ -23,7 +25,7 @@ const App = () => {
     return (
         <AuthProvider>
             <Router>
-            <Box sx={{ display: 'flex' }}>
+                <Box sx={{ display: 'flex' }}>
                     <CssBaseline />
                     <AppBar position="fixed" sx={{ zIndex: (theme) => theme.zIndex.drawer + 1, bgcolor: '#6b7680' }}>
                         <Toolbar>
@@ -38,13 +40,15 @@ const App = () => {
                             <Route path="/login" element={<Login />} />
                             <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
                             <Route path="/upload" element={<ProtectedRoute><ExcelUpload /></ProtectedRoute>} />
-
-                            <Route path="/profile/:email" element={
+                            <Route path="/profile/:email" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+                            <Route path="/users" element={
                                 <RoleGuard requiredRole="ROLE_ADMIN">
-                                    <Profile />
+                                    <Users />
                                 </RoleGuard>
                             } />
 
+                            <Route path="/settings" element={<ProtectedRoute><Configuration /></ProtectedRoute>} />
+                            <Route path="/register" element={<Register />} /> {}
                             <Route path="/" element={<Login />} />
                         </Routes>
                     </Box>

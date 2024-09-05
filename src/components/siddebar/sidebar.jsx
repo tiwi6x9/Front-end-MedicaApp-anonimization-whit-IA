@@ -6,6 +6,8 @@ import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import SettingsIcon from '@mui/icons-material/Settings';
 import HomeIcon from '@mui/icons-material/Home';
 import UploadIcon from '@mui/icons-material/CloudUpload';
+import PeopleIcon from '@mui/icons-material/People';
+import PersonAddIcon from '@mui/icons-material/PersonAdd';
 import AuthService from '../services/AuthService';
 
 const Sidebar = () => {
@@ -40,7 +42,7 @@ const Sidebar = () => {
                 </ListItem>
 
 
-                {}
+                { }
                 <ListItem button component={Link} to={`/profile/${userEmail}`}>
                     <ListItemIcon>
                         <AccountCircleIcon />
@@ -49,15 +51,19 @@ const Sidebar = () => {
                 </ListItem>
 
 
-
-
-
+                { }
+                <ListItem button component={Link} to="/users">
+                    <ListItemIcon>
+                        <PeopleIcon />
+                    </ListItemIcon>
+                    <ListItemText primary="Usuarios" />
+                </ListItem>
 
                 <ListItem button component={Link} to="/settings">
                     <ListItemIcon>
                         <SettingsIcon />
                     </ListItemIcon>
-                    <ListItemText primary="Configuración" />
+                    <ListItemText primary="Configuration" />
                 </ListItem>
 
             </List>

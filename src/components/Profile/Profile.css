@@ -1,45 +1,86 @@
+/* src/services/Profile.css */
+
 .profile-container {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     height: 100vh;
-    background-color: #f5f5f5;
+    background-color: #f0f0f0;
+    padding-top: 30px;
 }
 
 .profile-card {
-    width: 400px;
-    padding: 20px;
+    width: 500px;
+    padding: 30px;
     background-color: #ffffff;
-    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
 }
 
 .profile-header {
     text-align: center;
     color: #333;
-    margin-bottom: 20px;
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.header-icon {
+    margin-right: 10px;
+    font-size: 32px;
+    color: #007bff;
 }
 
 .profile-info-container {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 15px;
 }
 
 .profile-info-row {
     display: flex;
-    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
     border-bottom: 1px solid #e0e0e0;
-    padding-bottom: 8px;
+}
+
+.profile-icon {
+    margin-right: 10px;
+    font-size: 20px;
+    color: #007bff;
 }
 
 .profile-label {
     font-weight: bold;
     color: #555;
+    width: 100px;
 }
 
 .profile-value {
     color: #888;
+    flex: 1;
+    text-align: right;
 }
 
+.update-button {
+    margin-top: 20px;
+    padding: 10px 15px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
 
+.update-button:hover {
+    background-color: #218838;
+}
+
+.update-icon {
+    margin-right: 8px;
+    font-size: 18px;
+}

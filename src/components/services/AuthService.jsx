@@ -4,7 +4,7 @@ import axios from 'axios';
 const AUTH_URL = 'http://localhost:9091/oauth/token';
 const CLIENT_ID = 'angularapp';
 const CLIENT_SECRET = '12345';
-// const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:9091/api';
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:9091/api';
 
 class AuthService {
   constructor() {
@@ -122,6 +122,37 @@ class AuthService {
     return false;
   };
 
-}
 
+
+  // Método para obtener la lista de personas
+  getPersonas = async () => {
+    try {
+      const headers = this.getAuthHeaders();
+      const response = await axios.get(`${API_URL}/personas`, { headers });
+      return response.data; // Devuelve la lista de personas
+    } catch (error) {
+      console.error('Error al obtener las personas', error);
+      throw error;
+    }
+  };
+
+
+
+  // Método para registrar un nuevo usuario
+  registerUser = async (usuario) => {
+    try {
+
+      const headers = {
+        'Content-Type': 'application/json',
+      };
+      const response = await axios.post(`${API_URL}/usuario`, usuario, { headers });
+      return response.data; // Devuelve la respuesta del servidor
+    } catch (error) {
+      console.error('Error al registrar el usuario', error);
+      throw error;
+    }
+  };
+
+
+}
 export default new AuthService();

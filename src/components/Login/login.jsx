@@ -113,10 +113,10 @@ const LoginComponent = () => {
             </button>
           </div>
 
-          {/* Link Forgot Password */}
+          Link Forgot Password
           <div className="text-center mt-3">
             <p className="mt-1">OR</p>
-            <a href="/lostPassword">Forgot your password?</a>
+            <a href="/register">Sing up</a>
           </div>
         </form>
       </div>
