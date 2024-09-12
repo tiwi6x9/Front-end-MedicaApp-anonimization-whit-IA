@@ -6,6 +6,7 @@ const CLIENT_ID = 'angularapp';
 const CLIENT_SECRET = '12345';
 const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:9091/api';
 
+
 class AuthService {
   constructor() {
     this.token = null;
@@ -152,6 +153,75 @@ class AuthService {
       throw error;
     }
   };
+
+
+  // Método para actualizar un usuario
+  updateUserbyEmail = async (email, updatedUserData) => {
+    try {
+      const headers = this.getAuthHeaders(); // Obtener headers con el token
+      const response = await axios.put(`${API_URL}/usuario/${email}`, updatedUserData, { headers });
+      return response.data; // Devuelve la respuesta del servidor
+    } catch (error) {
+      console.error('Error al actualizar el usuario', error);
+      throw error;
+    }
+  };
+
+
+  // Método para obtener los roles del usuario
+  getRoles = async () => {
+    try {
+      const headers = this.getAuthHeaders();
+      const response = await axios.get(`${API_URL}/roles`, { headers });
+      return response.data; // Devuelve la lista de roles del usuario
+    } catch (error) {
+      console.error('Error al obtener los roles', error);
+      throw error;
+    }
+  };
+
+
+  // Método para actualizar un usuario por ID
+  updateUserbyId = async (id, updatedUserData) => {
+    try {
+      const headers = this.getAuthHeaders(); // Obtener headers con el token
+      const response = await axios.put(`${API_URL}/usuario/id/${id}`, updatedUserData, { headers });
+      return response.data; // Devuelve la respuesta del servidor
+    } catch (error) {
+      console.error('Error al actualizar el usuario', error);
+      throw error;
+    }
+  };
+
+
+  // Obtener la lista de archivos Excel desde la API
+  getExcelFiles = async () => {
+    try {
+      const headers = this.getAuthHeaders();
+      const response = await axios.get(`${API_URL}/excel/list`, { headers });
+      return response.data;
+    } catch (error) {
+      console.error('Error al obtener los archivos Excel', error);
+      throw error;
+    }
+  };
+
+  // Obtener el contenido del archivo Excel
+  getExcelContent = async (fileId) => {
+    try {
+      const headers = this.getAuthHeaders();
+      const response = await axios.get(`${API_URL}/excel/download/${fileId}`, {
+        headers,
+        responseType: 'arraybuffer', // Asegúrate de que la respuesta sea un arraybuffer
+      });
+      return response.data; // Devuelve el arraybuffer
+    } catch (error) {
+      console.error('Error al obtener el contenido del archivo Excel', error);
+      throw error;
+    }
+  };
+
+
 
 
 }

@@ -10,12 +10,14 @@ import ExcelUpload from './components/ExcelUpload/ExcelUpload';
 import Home from './components/Home/home';
 import Login from './components/Login/login';
 import './components/Login/interceptors/TokenInterceptor';
+import ManageUser from './components/Users/ManageUser';
 import ProtectedRoute from './ProtectedRoute';
 import RoleGuard from './auth/Roleguard';
 import { AuthProvider } from './authContext';
 import './App.css';
 import Profile from './components/Profile/Profile';
 import Configuration from './components/Configuration/Configuration';
+import ExcelFile from './components/ExcelFile/ExcelFile';
 import Users from './components/Users/Users';
 import Register from './components/Register/Register';
 
@@ -48,6 +50,12 @@ const App = () => {
                             } />
 
                             <Route path="/settings" element={<ProtectedRoute><Configuration /></ProtectedRoute>} />
+                            <Route path="/users/manage/:id" element={<ProtectedRoute><ManageUser /></ProtectedRoute>} />
+                            <Route path="/excelfile" element={
+                                <RoleGuard requiredRole="ROLE_ADMIN">
+                                    <ExcelFile />
+                                </RoleGuard>
+                            } />
                             <Route path="/register" element={<Register />} /> {}
                             <Route path="/" element={<Login />} />
                         </Routes>

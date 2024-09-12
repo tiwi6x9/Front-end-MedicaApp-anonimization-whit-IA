@@ -1,5 +1,6 @@
 // src/components/Users.jsx
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import AuthService from '../services/AuthService';
 import './Users.css'; // Asegúrate de tener un archivo CSS con el estilo
 import Sidebar from '../siddebar/sidebar';
@@ -9,6 +10,7 @@ const Users = () => {
   const [personas, setPersonas] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const fetchPersonas = async () => {
@@ -27,8 +29,7 @@ const Users = () => {
   }, []);
 
   const handleManageUser = (id) => {
-    // Aquí puedes agregar la lógica para administrar el usuario en el futuro
-    alert(`Administrar usuario con ID: ${id}`);
+    navigate(`/users/manage/${id}`); // Navega a la vista de administración de usuario
   };
 
   return (

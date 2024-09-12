@@ -7,13 +7,16 @@ import SettingsIcon from '@mui/icons-material/Settings';
 import HomeIcon from '@mui/icons-material/Home';
 import UploadIcon from '@mui/icons-material/CloudUpload';
 import PeopleIcon from '@mui/icons-material/People';
-import PersonAddIcon from '@mui/icons-material/PersonAdd';
+import InsertDriveFileIcon from '@mui/icons-material/InsertDriveFile';
 import AuthService from '../services/AuthService';
 
 const Sidebar = () => {
     // Obtener el email del usuario actual desde el sessionStorage
     const currentUser = AuthService.getCurrentUser();
     const userEmail = currentUser ? currentUser.username : '';
+
+    // ID de archivo de ejemplo para "Leer Excel", esto puede ser dinámico
+    const exampleFileId = '1234';  // Variable correctamente definida
 
     return (
         <Drawer
@@ -41,8 +44,6 @@ const Sidebar = () => {
                     <ListItemText primary="Subir Datos" />
                 </ListItem>
 
-
-                { }
                 <ListItem button component={Link} to={`/profile/${userEmail}`}>
                     <ListItemIcon>
                         <AccountCircleIcon />
@@ -50,8 +51,6 @@ const Sidebar = () => {
                     <ListItemText primary="Perfil" />
                 </ListItem>
 
-
-                { }
                 <ListItem button component={Link} to="/users">
                     <ListItemIcon>
                         <PeopleIcon />
@@ -59,12 +58,21 @@ const Sidebar = () => {
                     <ListItemText primary="Usuarios" />
                 </ListItem>
 
+                <ListItem button component={Link} to="/excelfile">
+                    <ListItemIcon>
+                        <InsertDriveFileIcon  />
+                    </ListItemIcon>
+                    <ListItemText primary="Archivos Excel" />
+                </ListItem>
+
                 <ListItem button component={Link} to="/settings">
                     <ListItemIcon>
                         <SettingsIcon />
                     </ListItemIcon>
-                    <ListItemText primary="Configuration" />
+                    <ListItemText primary="Configuración" />
                 </ListItem>
+
+
 
             </List>
         </Drawer>

@@ -1,61 +1,75 @@
 /* src/components/Register.css */
 
-
-
 .button-container {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
 }
 
 .register-container {
-    width: 400px;
-    margin: 0 auto;
-    padding: 20px;
-    background-color: #fff;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
-  }
-  
-  .register-container h2 {
-    text-align: center;
-    margin-bottom: 20px;
-  }
-  
-  .form-group {
-    margin-bottom: 15px;
-  }
-  
-  .form-group label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
-  }
-  
-  .form-group input {
-    width: 100%;
-    padding: 8px;
-    box-sizing: border-box;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-  }
-  
-  button {
-    padding: 10px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    font-size: 16px;
-  }
-  
-  button:hover {
-    background-color: #0056b3;
-  }
-  
-  .mensaje {
-    color: green;
-    text-align: center;
-    margin-bottom: 10px;
-  }
-  
+  width: 500px; /* Incrementar el ancho del formulario */
+  margin: 0 auto;
+  padding: 30px; /* Más padding para que los campos no estén tan juntos */
+  background-color: #fff;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Hacer la sombra un poco más notable */
+  border-radius: 10px; /* Aumentar el redondeo de los bordes */
+}
+
+.register-container h2 {
+  text-align: center;
+  margin-bottom: 25px; /* Más espacio debajo del título */
+  font-size: 24px; /* Agrandar el tamaño del texto */
+  color: #333;
+}
+
+.form-group {
+  margin-bottom: 20px; /* Más espacio entre campos */
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px; /* Mayor separación entre el label y el input */
+  font-weight: bold;
+  font-size: 16px; /* Agrandar el tamaño de la fuente */
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px; /* Aumentar el padding interno de los campos */
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 6px; /* Aumentar el redondeo de los bordes */
+  font-size: 16px; /* Agrandar el tamaño del texto de los campos */
+}
+
+button {
+  padding: 12px 20px; /* Botones más grandes */
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px; /* Botones con un texto más grande */
+}
+
+button.submit {
+  background-color: #007bff;
+  color: white;
+}
+
+button.submit:hover {
+  background-color: #0056b3;
+}
+
+button.cancel {
+  background-color: #dc3545;
+  color: white;
+}
+
+button.cancel:hover {
+  background-color: #c82333;
+}
+
+.mensaje {
+  color: green;
+  text-align: center;
+  margin-bottom: 20px; /* Más espacio debajo del mensaje */
+  font-size: 16px; /* Tamaño de texto del mensaje */
+}
