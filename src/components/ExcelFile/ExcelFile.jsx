@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import AuthService from '../services/AuthService';
 import Sidebar from '../siddebar/sidebar';
 import * as XLSX from 'xlsx';
-import { FaFileExcel, FaFileAlt, FaDownload, FaExclamationTriangle, FaRegSadCry } from 'react-icons/fa'; // Importar ícono de tristeza
+import { FaFileExcel, FaFileAlt, FaDownload, FaExclamationTriangle, FaRegSadCry } from 'react-icons/fa';
 import './ExcelFile.css';
 
 const ExcelFile = () => {
@@ -32,19 +32,14 @@ const ExcelFile = () => {
         setError(null);
         try {
             const arrayBuffer = await AuthService.getExcelContent(fileId);
-            console.log('ArrayBuffer recibido:', arrayBuffer);
-
             const content = new Uint8Array(arrayBuffer);
             const workbook = XLSX.read(content, { type: 'array' });
-
-            console.log('Nombres de hojas:', workbook.SheetNames);
 
             if (workbook.SheetNames.length > 0) {
                 const sheetName = workbook.SheetNames[0];
                 const sheet = workbook.Sheets[sheetName];
                 const jsonContent = XLSX.utils.sheet_to_json(sheet, { header: 1 });
 
-                console.log('Contenido JSON:', jsonContent);
                 setSelectedFileContent(jsonContent);
             } else {
                 setError('El archivo Excel no contiene hojas.');
@@ -58,6 +53,31 @@ const ExcelFile = () => {
         setLoading(false);
     };
 
+    const handleFileDownload = async (fileId, fileName) => {
+        setLoading(true);
+        try {
+            const arrayBuffer = await AuthService.getExcelContent(fileId);
+            const content = new Uint8Array(arrayBuffer);
+            const workbook = XLSX.read(content, { type: 'array' });
+
+            // Escribimos el archivo Excel a un formato binario
+            const wbout = XLSX.write(workbook, { bookType: 'xlsx', type: 'array' });
+
+            // Creamos un blob con el contenido del archivo Excel
+            const blob = new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+
+            // Creamos un enlace de descarga y simulamos un clic para descargar el archivo
+            const link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
+            link.download = `${fileName}.xlsx`;
+            link.click();
+        } catch (error) {
+            setError('Error al descargar el archivo Excel');
+            console.error('Error al descargar el archivo Excel', error);
+        }
+        setLoading(false);
+    };
+
     return (
         <div className="excel-container">
             <Sidebar />
@@ -67,11 +87,20 @@ const ExcelFile = () => {
 
             <ul className="excel-list">
                 {excelFiles.map((file) => (
-                    <li key={file.id} onClick={() => handleFileClick(file.id)}>
+                    <li key={file.id}>
                         <FaFileAlt className="file-icon" /> {file.fileName}
+                        <div className="button-container">
+                            <button onClick={() => handleFileClick(file.id)} className="view-button">
+                                Ver
+                            </button>
+                            <button onClick={() => handleFileDownload(file.id, file.fileName)} className="download-button">
+                                <FaDownload /> Descargar
+                            </button>
+                        </div>
                     </li>
                 ))}
             </ul>
+
 
             {selectedFileContent && selectedFileContent.length > 0 ? (
                 <div className="excel-content">
